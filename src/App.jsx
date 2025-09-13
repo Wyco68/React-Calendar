@@ -1,11 +1,11 @@
-import CalendarApp from "./components/CalendarApp"
+import CalendarApp from "./components/CalendarApp";
 
 const App = () => {
   return (
     <div>
-      <CalendarApp/>
+      <CalendarApp />
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;
