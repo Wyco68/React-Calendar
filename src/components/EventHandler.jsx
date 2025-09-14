@@ -1,4 +1,14 @@
-const EventHandler = ({ setShowEventPopup }) => {
+import { useApp } from "./CalendarApp";
+
+const EventHandler = () => {
+  const {
+    setShowEventPopup,
+    handleEventSubmit,
+    eventTime,
+    setEventTime,
+    eventText,
+    setEventText,
+  } = useApp();
   return (
     <div className="card bg-transparent shadow-lg p-3">
       <button
@@ -18,6 +28,10 @@ const EventHandler = ({ setShowEventPopup }) => {
             placeholder="HH"
             min={0}
             max={24}
+            value={eventTime.hours}
+            onChange={(e) =>
+              setEventTime({ ...eventTime, hours: e.target.value })
+            }
           />
           <input
             type="number"
@@ -25,6 +39,10 @@ const EventHandler = ({ setShowEventPopup }) => {
             placeholder="MM"
             min={0}
             max={60}
+            value={eventTime.minutes}
+            onChange={(e) =>
+              setEventTime({ ...eventTime, minutes: e.target.value })
+            }
           />
         </div>
       </div>
@@ -33,8 +51,17 @@ const EventHandler = ({ setShowEventPopup }) => {
         placeholder="Enter Event Text (Maximum 60 Characters)"
         maxLength={60}
         rows={3}
+        value={eventText}
+        onChange={(e) => {
+          if (e.target.value.length <= 60) {
+            setEventText(e.target.value);
+          }
+        }}
       ></textarea>
-      <button className="btn w-100 fw-bold text-white bg-primary">
+      <button
+        className="btn w-100 fw-bold text-white bg-primary"
+        onClick={handleEventSubmit}
+      >
         ADD EVENT
       </button>
     </div>

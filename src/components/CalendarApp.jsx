@@ -42,11 +42,18 @@ const CalendarApp = () => {
   const [selectedDate, setSelectedDate] = useState(currentDate);
   const [showEventPopup, setShowEventPopup] = useState(false);
 
+  const [events, setEvents] = useState([]);
+  const [eventTime, setEventTime] = useState({ hours: "00", minutes: "00" });
+  const [eventText, setEventText] = useState("");
+
+  //Days event
   const handlePopup = (day) => {
     const clickedDate = new Date(currentYear, currentMonth, day);
     if (clickedDate >= currentDate || isSameDay(clickedDate, currentDate)) {
       setSelectedDate(clickedDate);
       setShowEventPopup(true);
+      setEventTime({ hours: "00", minutes: "00" });
+      setEventText("");
     }
   };
   const isSameDay = (date1, date2) => {
@@ -57,9 +64,26 @@ const CalendarApp = () => {
     );
   };
 
+  // Event add
+  const handleEventSubmit = () => {
+    const newEvent = {
+      date: selectedDate,
+      time: `${eventTime.hours.padStart(2, "0")} : ${eventTime.minutes.padStart(
+        2,
+        "0"
+      )}`,
+      text: eventText,
+    };
+    setEvents([...events, newEvent]);
+    setEventTime({ hours: "00", minutes: "00" });
+    setEventText("");
+    setShowEventPopup(false);
+  };
+
   return (
     <AppContext.Provider
       value={{
+        //sadly a lot of values TT
         daysOfWeek,
         monthsOfYear,
         currentDate,
@@ -70,16 +94,19 @@ const CalendarApp = () => {
         daysInMonth,
         firstDayOfMonth,
         handlePopup,
+        setShowEventPopup,
+        handleEventSubmit,
+        events,
+        eventTime,
+        setEventTime,
+        eventText,
+        setEventText,
       }}
     >
       <div className="row">
         <div className="col-md-6">
           <Navbar />
-          {showEventPopup ? (
-            <EventHandler setShowEventPopup={setShowEventPopup} />
-          ) : (
-            <Days />
-          )}
+          {showEventPopup ? <EventHandler /> : <Days />}
         </div>
         <div className="col-md-6">
           <Events />
