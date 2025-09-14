@@ -1,6 +1,12 @@
+// hided this for a while
 const EventHandler = () => {
   return (
     <div className="card bg-transparent shadow-lg p-3">
+      <button
+        type="button"
+        className="btn-close btn-close-white position-absolute top-0 end-0 m-2"
+        aria-label="Close"
+      ></button>
       <div className="mb-3">
         <label className="form-label text-info fw-bold">Time</label>
         <div className="d-flex gap-2">
