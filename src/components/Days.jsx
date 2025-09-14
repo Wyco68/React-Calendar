@@ -8,6 +8,7 @@ const Days = () => {
     daysOfWeek,
     daysInMonth,
     firstDayOfMonth,
+    handlePopup,
   } = useApp();
 
   // Check if a day is today
@@ -18,6 +19,7 @@ const Days = () => {
       currentYear === currentDate.getFullYear()
     );
   };
+
   return (
     <>
       <div className="container-fluid p-0">
@@ -44,11 +46,12 @@ const Days = () => {
             {/* Actual days current month has */}
             {[...Array(daysInMonth).keys()].map((day) => (
               <button
-                key={day}
+                key={day + 1}
                 className={`text-center btn align-content-center position-relative ${
                   isToday(day) ? "btn-warning text-dark fw-bold" : "btn-dark"
                 }`}
                 style={{ width: "14.28%", height: "70px", padding: "5px" }}
+                onClick={() => handlePopup(day + 1)}
               >
                 {day + 1}
               </button>

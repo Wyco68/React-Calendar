@@ -5,6 +5,7 @@ import { useState, createContext, useContext } from "react";
 import Days from "./Days";
 import Events from "./Events";
 import Navbar from "./Navbar";
+import EventHandler from "./EventHandler";
 
 // life is easier with giving less props
 const AppContext = createContext();
@@ -38,6 +39,24 @@ const CalendarApp = () => {
   const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
   const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
 
+  const [selectedDate, setSelectedDate] = useState(currentDate);
+  const [showEventPopup, setShowEventPopup] = useState(false);
+
+  const handlePopup = (day) => {
+    const clickedDate = new Date(currentYear, currentMonth, day);
+    if (clickedDate >= currentDate || isSameDay(clickedDate, currentDate)) {
+      setSelectedDate(clickedDate);
+      setShowEventPopup(true);
+    }
+  };
+  const isSameDay = (date1, date2) => {
+    return (
+      date1.getFullYear() === date2.getFullYear() &&
+      date1.getMonth() === date2.getMonth() &&
+      date1.getDate() === date2.getDate()
+    );
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -50,12 +69,17 @@ const CalendarApp = () => {
         setCurrentYear,
         daysInMonth,
         firstDayOfMonth,
+        handlePopup,
       }}
     >
       <div className="row">
         <div className="col-md-6">
           <Navbar />
-          <Days />
+          {showEventPopup ? (
+            <EventHandler setShowEventPopup={setShowEventPopup} />
+          ) : (
+            <Days />
+          )}
         </div>
         <div className="col-md-6">
           <Events />
