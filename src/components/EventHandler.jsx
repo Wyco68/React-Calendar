@@ -2,6 +2,7 @@ import { useApp } from "./CalendarApp";
 
 const EventHandler = () => {
   const {
+    showEventPopup,
     setShowEventPopup,
     handleEventSubmit,
     eventTime,
@@ -9,6 +10,8 @@ const EventHandler = () => {
     eventText,
     setEventText,
   } = useApp();
+  if (!showEventPopup) return null;
+
   return (
     <div className="card bg-transparent shadow-lg p-3">
       <button
