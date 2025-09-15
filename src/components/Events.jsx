@@ -2,25 +2,35 @@ import { useApp } from "./CalendarApp";
 
 const Events = () => {
   const { monthsOfYear, events } = useApp();
-  return (
-    <div className="container mt-4">
-      <h3 className="mb-3">Appointments</h3>
 
-      {events.length === 0 ? (
+  if (!events || events.length === 0) {
+    return (
+      <div className="container mt-4">
+        <h3 className="mb-3">Appointments</h3>
         <div className="text-center py-5 text-muted bg-light rounded">
           <i className="bx bx-calendar-event fs-1 d-block mb-2"></i>
           No appointments scheduled.
         </div>
-      ) : (
-        events.map((e, index) => (
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mt-4">
+      <h3 className="mb-3">Appointments</h3>
+
+      {events.map((e) => {
+        const dateObj = new Date(e.date);
+        return (
           <div
-            key={index}
+            key={e.id}
             className="d-flex align-items-center justify-content-between p-4 rounded mb-3 bg-primary text-white"
           >
             <div>
-              <div className="fw-bold">{`${
-                monthsOfYear[e.date.getMonth()]
-              } ${e.date.getDate()} ${e.date.getFullYear()}`}</div>
+              <div className="fw-bold">
+                {monthsOfYear[dateObj.getMonth()]} {dateObj.getDate()}{" "}
+                {dateObj.getFullYear()}
+              </div>
               <div className="small">{e.time}</div>
             </div>
             <div className="d-flex align-items-center gap-3">
@@ -33,8 +43,8 @@ const Events = () => {
               </button>
             </div>
           </div>
-        ))
-      )}
+        );
+      })}
     </div>
   );
 };

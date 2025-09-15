@@ -28,7 +28,7 @@ export const AppProvider = (props) => {
   const [selectedDate, setSelectedDate] = useState(currentDate);
   const [showEventPopup, setShowEventPopup] = useState(false);
 
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState(JSON.parse(localStorage.getItem("appointments")));
   const [eventTime, setEventTime] = useState({ hours: "00", minutes: "00" });
   const [eventText, setEventText] = useState("");
 
@@ -53,8 +53,12 @@ export const AppProvider = (props) => {
   };
 
   // Event add
-  const handleEventSubmit = () => {
+  const handleEventSubmit = (e) => {
+    e.preventDefault();
+
+    //add new Event
     const newEvent = {
+      id: events.length,
       date: selectedDate,
       time: `${eventTime.hours.padStart(2, "0")} : ${eventTime.minutes.padStart(
         2,
@@ -62,7 +66,15 @@ export const AppProvider = (props) => {
       )}`,
       text: eventText,
     };
-    setEvents([...events, newEvent]);
+    console.log(newEvent);
+
+    // add to local storage
+    setEvents((prevEvents) => [...prevEvents, newEvent]);
+    const allEvents = events.map((event) => event);
+    allEvents.push(newEvent);
+    localStorage.setItem("appointments", JSON.stringify(allEvents));
+
+    //reset the form
     setEventTime({ hours: "00", minutes: "00" });
     setEventText("");
     setShowEventPopup(false);
