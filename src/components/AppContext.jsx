@@ -28,9 +28,12 @@ export const AppProvider = (props) => {
   const [selectedDate, setSelectedDate] = useState(currentDate);
   const [showEventPopup, setShowEventPopup] = useState(false);
 
-  const [events, setEvents] = useState(JSON.parse(localStorage.getItem("appointments")));
+  const [events, setEvents] = useState(
+    JSON.parse(localStorage.getItem("appointments"))
+  );
   const [eventTime, setEventTime] = useState({ hours: "00", minutes: "00" });
   const [eventText, setEventText] = useState("");
+  const [editingEvent, setEditingEvent] = useState(null);
 
   //Days event
   const handlePopup = (day) => {
@@ -40,6 +43,7 @@ export const AppProvider = (props) => {
       setShowEventPopup(true);
       setEventTime({ hours: "00", minutes: "00" });
       setEventText("");
+      setEditingEvent(null);
     } else {
       alert("You cannot add events to past dates.");
     }
@@ -58,26 +62,50 @@ export const AppProvider = (props) => {
 
     //add new Event
     const newEvent = {
-      id: events.length,
+      id: editingEvent
+        ? editingEvent.id
+        : `${selectedDate.getFullYear()}${selectedDate.getMonth()}${selectedDate.getDate()}-${
+            events.length
+          }`,
       date: selectedDate,
-      time: `${eventTime.hours.padStart(2, "0")} : ${eventTime.minutes.padStart(
+      time: `${eventTime.hours.padStart(2, "0")}:${eventTime.minutes.padStart(
         2,
         "0"
       )}`,
       text: eventText,
     };
-    console.log(newEvent);
+
+    //update event
+    let updatedEvents = [...events];
+    if (editingEvent) {
+      updatedEvents = updatedEvents.map((event) =>
+        event.id === editingEvent.id ? newEvent : event
+      );
+    } else {
+      updatedEvents.push(newEvent);
+    }
+    updatedEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
 
     // add to local storage
-    setEvents((prevEvents) => [...prevEvents, newEvent]);
-    const allEvents = events.map((event) => event);
-    allEvents.push(newEvent);
-    localStorage.setItem("appointments", JSON.stringify(allEvents));
+    setEvents(updatedEvents);
+    localStorage.setItem("appointments", JSON.stringify(updatedEvents));
 
     //reset the form
     setEventTime({ hours: "00", minutes: "00" });
     setEventText("");
     setShowEventPopup(false);
+    setEditingEvent(null);
+  };
+
+  const handleEditEvent = (event) => {
+    setSelectedDate(new Date(event.date));
+    setEventTime({
+      hours: event.time.split(":")[0],
+      minutes: event.time.split(":")[1],
+    });
+    setEventText(event.text);
+    setEditingEvent(event);
+    setShowEventPopup(true);
   };
 
   return (
@@ -97,6 +125,7 @@ export const AppProvider = (props) => {
         showEventPopup,
         setShowEventPopup,
         handleEventSubmit,
+        handleEditEvent,
         events,
         eventTime,
         setEventTime,
