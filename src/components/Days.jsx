@@ -1,5 +1,6 @@
 import { useApp } from "./CalendarApp";
 import EventHandler from "./EventHandler";
+import { updateEvent } from "../../fetcher"; // Import updateEvent
 
 const Days = () => {
   const {
@@ -12,7 +13,6 @@ const Days = () => {
     showEventPopup,
     handlePopup,
     events,
-    setEvents,
   } = useApp();
 
   // Check if a day is today
@@ -38,23 +38,21 @@ const Days = () => {
   };
 
   // Handle drop event
-  const handleDropOnDay = (ev, day) => {
+  const handleDropOnDay = async (ev, day) => {
     ev.preventDefault();
     if (!notPast(day - 1)) return; // Only allow drop on today/future
     const eventId = ev.dataTransfer.getData("eventId");
     if (!eventId) return;
 
-    // Find and update the event
-    const updatedEvents = events.map((event) =>
-      event.id === eventId
-        ? {
-            ...event,
-            date: new Date(currentYear, currentMonth, day),
-          }
-        : event
-    );
-    setEvents(updatedEvents);
-    localStorage.setItem("appointments", JSON.stringify(updatedEvents));
+    // Find the event to update
+    const eventToUpdate = events.find((event) => event.id === eventId);
+    if (!eventToUpdate) return;
+
+    // Update the event in Firestore
+    await updateEvent(eventId, {
+      ...eventToUpdate,
+      date: new Date(currentYear, currentMonth, day).toISOString(),
+    });
   };
 
   return (
