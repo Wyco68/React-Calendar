@@ -9,6 +9,7 @@ const EventHandler = () => {
     setEventTime,
     eventText,
     setEventText,
+    editingEvent,
   } = useApp();
   if (!showEventPopup) return null;
 
@@ -65,7 +66,7 @@ const EventHandler = () => {
         className="btn w-100 fw-bold text-white bg-primary"
         onClick={handleEventSubmit}
       >
-        ADD EVENT
+        {editingEvent ? "Update Event" : "Add Event"}
       </button>
     </div>
   );

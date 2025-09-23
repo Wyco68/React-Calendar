@@ -1,7 +1,7 @@
 import { useApp } from "./CalendarApp";
 
 const Events = () => {
-  const { monthsOfYear, events, handleEditEvent } = useApp();
+  const { monthsOfYear, events, handleEditEvent, handleDeleteEvent } = useApp();
 
   if (!events || events.length === 0) {
     return (
@@ -42,7 +42,10 @@ const Events = () => {
                 ></i>
               </button>
               <button className="btn btn-sm btn-light rounded-circle">
-                <i className="bx bxs-message-alt-x"></i>
+                <i
+                  className="bx bxs-message-alt-x"
+                  onClick={() => handleDeleteEvent(e.id)}
+                ></i>
               </button>
             </div>
           </div>

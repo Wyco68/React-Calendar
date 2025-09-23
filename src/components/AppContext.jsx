@@ -29,7 +29,7 @@ export const AppProvider = (props) => {
   const [showEventPopup, setShowEventPopup] = useState(false);
 
   const [events, setEvents] = useState(
-    JSON.parse(localStorage.getItem("appointments"))
+    JSON.parse(localStorage.getItem("appointments")) || []
   );
   const [eventTime, setEventTime] = useState({ hours: "00", minutes: "00" });
   const [eventText, setEventText] = useState("");
@@ -108,6 +108,14 @@ export const AppProvider = (props) => {
     setShowEventPopup(true);
   };
 
+  // event delete
+  const handleDeleteEvent = (eventId) => {
+    const updatedEvents = events.filter((event) => event.id != eventId);
+
+    setEvents(updatedEvents);
+    localStorage.setItem("appointments", JSON.stringify(updatedEvents));
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -126,11 +134,13 @@ export const AppProvider = (props) => {
         setShowEventPopup,
         handleEventSubmit,
         handleEditEvent,
+        handleDeleteEvent,
         events,
         eventTime,
         setEventTime,
         eventText,
         setEventText,
+        editingEvent,
       }}
     >
       {props.children}
