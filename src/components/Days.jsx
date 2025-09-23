@@ -11,6 +11,8 @@ const Days = () => {
     firstDayOfMonth,
     showEventPopup,
     handlePopup,
+    events,
+    setEvents,
   } = useApp();
 
   // Check if a day is today
@@ -20,6 +22,39 @@ const Days = () => {
       currentMonth === currentDate.getMonth() &&
       currentYear === currentDate.getFullYear()
     );
+  };
+
+  // Check if a day is today or in the future
+  const notPast = (day) => {
+    const thisDay = new Date(currentYear, currentMonth, day + 1);
+    return (
+      thisDay >=
+      new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth(),
+        currentDate.getDate()
+      )
+    );
+  };
+
+  // Handle drop event
+  const handleDropOnDay = (ev, day) => {
+    ev.preventDefault();
+    if (!notPast(day - 1)) return; // Only allow drop on today/future
+    const eventId = ev.dataTransfer.getData("eventId");
+    if (!eventId) return;
+
+    // Find and update the event
+    const updatedEvents = events.map((event) =>
+      event.id === eventId
+        ? {
+            ...event,
+            date: new Date(currentYear, currentMonth, day),
+          }
+        : event
+    );
+    setEvents(updatedEvents);
+    localStorage.setItem("appointments", JSON.stringify(updatedEvents));
   };
 
   return (
@@ -47,18 +82,33 @@ const Days = () => {
               ))}
 
               {/* Actual days current month has */}
-              {[...Array(daysInMonth).keys()].map((day) => (
-                <button
-                  key={day + 1}
-                  className={`text-center btn align-content-center position-relative ${
-                    isToday(day) ? "btn-warning text-dark fw-bold" : "btn-dark"
-                  }`}
-                  style={{ width: "14.28%", height: "70px", padding: "5px" }}
-                  onClick={() => handlePopup(day + 1)}
-                >
-                  {day + 1}
-                </button>
-              ))}
+              {[...Array(daysInMonth).keys()].map((day) => {
+                const canDrop = notPast(day);
+                return (
+                  <button
+                    key={day + 1}
+                    className={`text-center btn align-content-center position-relative ${
+                      isToday(day)
+                        ? "btn-warning text-dark fw-bold"
+                        : "btn-dark"
+                    }`}
+                    style={{
+                      width: "14.28%",
+                      height: "70px",
+                      padding: "5px",
+                      cursor: canDrop ? "pointer" : "not-allowed",
+                      opacity: canDrop ? 1 : 0.5,
+                    }}
+                    onClick={() => handlePopup(day + 1)}
+                    onDragOver={(ev) => {
+                      if (canDrop) ev.preventDefault();
+                    }}
+                    onDrop={(ev) => handleDropOnDay(ev, day + 1)}
+                  >
+                    {day + 1}
+                  </button>
+                );
+              })}
             </div>
           </div>
         ) : (

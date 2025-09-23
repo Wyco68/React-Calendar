@@ -25,6 +25,10 @@ const Events = () => {
           <div
             key={e.id}
             className="d-flex align-items-center justify-content-between p-4 rounded mb-3 bg-primary text-white"
+            draggable
+            onDragStart={(ev) => {
+              ev.dataTransfer.setData("eventId", e.id);
+            }}
           >
             <div>
               <div className="fw-bold">

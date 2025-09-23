@@ -136,6 +136,7 @@ export const AppProvider = (props) => {
         handleEditEvent,
         handleDeleteEvent,
         events,
+        setEvents,
         eventTime,
         setEventTime,
         eventText,
