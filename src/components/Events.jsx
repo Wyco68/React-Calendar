@@ -19,42 +19,45 @@ const Events = () => {
     <div className="container mt-4">
       <h3 className="mb-3">Appointments</h3>
 
-      {events.map((e) => {
-        const dateObj = new Date(e.date);
-        return (
-          <div
-            key={e.id}
-            className="d-flex align-items-center justify-content-between p-4 rounded mb-3 bg-primary text-white"
-            draggable
-            onDragStart={(ev) => {
-              ev.dataTransfer.setData("eventId", e.id);
-            }}
-          >
-            <div>
-              <div className="fw-bold">
-                {monthsOfYear[dateObj.getMonth()]} {dateObj.getDate()}{" "}
-                {dateObj.getFullYear()}
+      <div className="row">
+        {events.map((e) => {
+          const dateObj = new Date(e.date);
+          return (
+            <div key={e.id} className="col-12 col-md-6 mb-3">
+              <div
+                className="d-flex align-items-center justify-content-between p-4 rounded bg-primary text-white"
+                draggable
+                onDragStart={(ev) => {
+                  ev.dataTransfer.setData("eventId", e.id);
+                }}
+              >
+                <div>
+                  <div className="fw-bold">
+                    {monthsOfYear[dateObj.getMonth()]} {dateObj.getDate()}{" "}
+                    {dateObj.getFullYear()}
+                  </div>
+                  <div className="small">{e.time}</div>
+                </div>
+                <div className="d-flex align-items-center gap-3">
+                  <span className="fw-bold">{e.text}</span>
+                  <button className="btn btn-sm btn-light rounded-circle">
+                    <i
+                      className="bx bxs-edit-alt"
+                      onClick={() => handleEditEvent(e)}
+                    ></i>
+                  </button>
+                  <button className="btn btn-sm btn-light rounded-circle">
+                    <i
+                      className="bx bxs-message-alt-x"
+                      onClick={() => handleDeleteEvent(e.id)}
+                    ></i>
+                  </button>
+                </div>
               </div>
-              <div className="small">{e.time}</div>
             </div>
-            <div className="d-flex align-items-center gap-3">
-              <span className="fw-bold">{e.text}</span>
-              <button className="btn btn-sm btn-light rounded-circle">
-                <i
-                  className="bx bxs-edit-alt"
-                  onClick={() => handleEditEvent(e)}
-                ></i>
-              </button>
-              <button className="btn btn-sm btn-light rounded-circle">
-                <i
-                  className="bx bxs-message-alt-x"
-                  onClick={() => handleDeleteEvent(e.id)}
-                ></i>
-              </button>
-            </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 };
