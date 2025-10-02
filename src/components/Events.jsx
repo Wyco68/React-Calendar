@@ -23,7 +23,7 @@ const Events = () => {
         {events.map((e) => {
           const dateObj = new Date(e.date);
           return (
-            <div key={e.id} className="col-12 col-md-6 mb-3">
+            <div key={e.id} className="col-md-6 mb-3">
               <div
                 className="d-flex align-items-center justify-content-between p-4 rounded bg-primary text-white"
                 draggable
