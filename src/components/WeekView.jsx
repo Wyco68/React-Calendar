@@ -36,8 +36,7 @@ const WeekView = () => {
       );
     });
   };
-
-  const weekDays = getWeekDays();
+ // comment const weekDays = getWeekDays();
 
   return (
     <div className="mb-4">
